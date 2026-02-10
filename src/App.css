@@ -1,0 +1,66 @@
+/* App-specific styles */
+
+/* Ensure smooth scrolling behavior */
+html {
+  scroll-behavior: auto;
+}
+
+/* Pin spacer styling */
+.pin-spacer {
+  background: #0B0B0C !important;
+}
+
+/* Animation utilities */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-in {
+  animation: fadeIn 0.3s ease-out;
+}
+
+/* Ensure sections stack properly */
+.section-pinned {
+  will-change: transform;
+}
+
+/* Image loading optimization */
+img {
+  loading: lazy;
+}
+
+/* Prevent text selection during scroll animations */
+.headline-xl,
+.headline-lg {
+  user-select: none;
+}
+
+/* Mobile optimizations */
+@media (max-width: 768px) {
+  .headline-xl {
+    font-size: clamp(32px, 10vw, 48px);
+  }
+  
+  .headline-lg {
+    font-size: clamp(28px, 8vw, 40px);
+  }
+  
+  .section-pinned {
+    min-height: 100svh;
+    height: 100svh;
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
